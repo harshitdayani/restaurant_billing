@@ -1,48 +1,46 @@
-# React + TypeScript + Vite
+# RestoBill
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A restaurant billing front end built with React and TypeScript. Staff pick dishes from the menu, adjust the cart and fill in a checkout form for dine-in, takeaway or online orders.
 
-Currently, two official plugins are available:
+![Menu page with search, category filters and a cart showing two dishes](docs/menu.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## What it does
 
-## Expanding the ESLint configuration
+- Search the menu by name and filter it by category
+- Add dishes to a cart, change quantities and remove items; out-of-stock dishes can't be added
+- Keep the cart and the light or dark theme after a page refresh, using local storage
+- Validate checkout by order type: dine-in needs a table number, online needs Zomato or Swiggy
+- Build a typed order with line totals and 5% tax
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Checkout with validation | Dark theme |
+|---|---|
+| ![Checkout form showing errors for a missing name and table number](docs/checkout.png) | ![Menu page in the dark theme](docs/dark.png) |
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Not built yet
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+This is the front end only. The menu is sample data, submitting an order logs it to the browser console, and the Orders page is a placeholder.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Run it
+
+Needs Node.js 20.19 or later.
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`npm run build` checks the types and writes the finished site to `dist/`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-...existing code...
+## Built with
+
+React 19, TypeScript, Vite, Tailwind CSS, React Router, React Hook Form and Zod.
+
+## Where things are
+
+| Path | What it does |
+|---|---|
+| `src/context/CartContext.tsx` | Cart state and its reducer |
+| `src/hooks/usePersistentReducer.tsx` | A reducer that saves its state to local storage |
+| `src/components/cart/CheckoutFormRHF.tsx` | Checkout form and validation rules |
+| `src/utils/pricing.ts` | Line totals, tax and grand total |
+| `src/components/menu/MenuList.tsx` | Menu, search and filters, with the sample data |

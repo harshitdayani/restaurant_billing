@@ -148,7 +148,7 @@ export function CheckoutFormRHF({ cart, onSubmitted }: { cart: CartItem[]; onSub
             {orderKind === "ONLINE" && (
                 <div>
                     <label className="block text-sm font-medium">Platform</label>
-                    <select {...register("platform")} className="input mt-1">
+                    <select {...register("platform", { setValueAs: (v) => v || undefined })} className="input mt-1">
                         <option value="">Select…</option>
                         <option value="Zomato">Zomato</option>
                         <option value="Swiggy">Swiggy</option>
